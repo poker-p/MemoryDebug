@@ -145,7 +145,7 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
 
         Thread(Runnable {
             // 从偏移量100的位置读取数据
-            val data: ByteArray? = memoryHelper.readData(100, 30)
+            val data: ByteArray? = memoryHelper.readData(100, 100)
             runOnUiThread(Runnable {
                 if (data != null) {
                     val content = String(data)
