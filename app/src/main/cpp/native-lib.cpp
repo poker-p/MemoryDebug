@@ -12,7 +12,7 @@
 #define MEMORY_SIZE 524288000LL
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_example_jnimemorydemo_NativeMemoryHelper_allocateMemory(JNIEnv *env, jobject thiz) {
+Java_com_poker_memory_NativeMemoryHelper_allocateMemory(JNIEnv *env, jobject thiz) {
     // 分配内存 - 使用malloc绕过JVM内存限制
     void* memory = malloc(MEMORY_SIZE);
     if (memory == nullptr) {
@@ -29,7 +29,7 @@ Java_com_example_jnimemorydemo_NativeMemoryHelper_allocateMemory(JNIEnv *env, jo
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_example_jnimemorydemo_NativeMemoryHelper_freeMemory(JNIEnv *env, jobject thiz, jlong ptr) {
+Java_com_poker_memory_NativeMemoryHelper_freeMemory(JNIEnv *env, jobject thiz, jlong ptr) {
     if (ptr == 0) {
         LOGE("尝试释放空指针");
         return;
@@ -41,7 +41,7 @@ Java_com_example_jnimemorydemo_NativeMemoryHelper_freeMemory(JNIEnv *env, jobjec
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_example_jnimemorydemo_NativeMemoryHelper_writeMemory(
+Java_com_poker_memory_NativeMemoryHelper_writeMemory(
         JNIEnv *env, jobject thiz,
         jlong ptr, jint offset, jbyteArray data) {
 
@@ -75,7 +75,7 @@ Java_com_example_jnimemorydemo_NativeMemoryHelper_writeMemory(
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_example_jnimemorydemo_NativeMemoryHelper_readMemory(
+Java_com_poker_memory_NativeMemoryHelper_readMemory(
         JNIEnv *env, jobject thiz,
         jlong ptr, jint offset, jint length) {
 
@@ -109,7 +109,7 @@ Java_com_example_jnimemorydemo_NativeMemoryHelper_readMemory(
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_example_jnimemorydemo_NativeMemoryHelper_getMemorySize(
+Java_com_poker_memory_NativeMemoryHelper_getMemorySize(
         JNIEnv *env, jobject thiz, jlong ptr) {
     // 返回内存大小
     return MEMORY_SIZE;
