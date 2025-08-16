@@ -9,7 +9,8 @@
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
 // 500MB = 500 * 1024 * 1024 字节
-#define MEMORY_SIZE 524288000LL
+//#define MEMORY_SIZE 524288000LL
+#define MEMORY_SIZE 1048576000LL
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_poker_memory_NativeMemoryHelper_allocateMemory(JNIEnv *env, jobject thiz) {
@@ -114,16 +115,6 @@ Java_com_poker_memory_NativeMemoryHelper_getMemorySize(
     // 返回内存大小
     return MEMORY_SIZE;
 }
-#include <jni.h>
-#include <string>
-#include <cstdlib>
-#include <cstring>
-#include <android/log.h>
 
-#define LOG_TAG "NativeMemory"
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
-#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
 
-// 500MB = 500 * 1024 * 1024 字节
-#define MEMORY_SIZE 524288000LL
 

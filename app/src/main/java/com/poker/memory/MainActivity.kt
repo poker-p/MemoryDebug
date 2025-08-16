@@ -120,8 +120,13 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
 
         Thread(Runnable {
             // 创建测试数据
-            val testData = "这是一段测试数据，将被写入到Native内存中"
-            val data = testData.toByteArray()
+//            val testData = "这是一段测试数据，将被写入到Native内存中"
+//            val data = testData.toByteArray()
+            //这段代码是行不通的 抛出java.lang.OutOfMemoryError 对象的new都是产生在java堆内存中
+            val data = ByteArray(1024*1024*180)
+            // TODO: define  需要完善 构建内存指针指向内存数据，方便app读取
+            // TODO: 参考方案：只传入数据的大小，返回内存指针
+             //应该做的处理方式是使用jni生成需要大小的数组
 
 
             // 写入到内存偏移量100的位置
