@@ -15,6 +15,22 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        externalNativeBuild {
+            cmake {
+                cppFlags ''
+                // 指定支持的架构，根据需要调整
+                abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+            // 不需要在这里指定NDK版本，使用默认即可
+//            version "3.18.1"
+        }
     }
 
     buildTypes {
@@ -33,6 +49,8 @@ android {
     buildFeatures{
         viewBinding = true
     }
+    //指定NDK版本
+    ndkVersion '29.0.13846066'
 }
 
 dependencies {
