@@ -71,17 +71,6 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
         binding?.nativeHeap?.setText(nativeHeapText)
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        // 停止监控并清理资源，避免内存泄漏
-        if (memoryMonitor != null) {
-            memoryMonitor!!.stopMonitoring()
-            memoryMonitor!!.setMemoryListener(null) // 移除回调
-        }
-        // 确保在Activity销毁时释放内存
-        memoryHelper.release()
-    }
-
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         MemoryHelper.onSystemLowMemory(level)
@@ -89,58 +78,11 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
 
 
     fun native() {
-
-//        // 在Activity或其他组件中使用
-//        val memoryManager = NativeMemoryManager()
-//
-//
-//// 申请内存
-//        val memoryPtr = memoryManager.allocate500MB()
-//        if (memoryPtr == 0L) {
-//            // 处理内存分配失败
-//        }
-//
-//
-//// 写入数据
-//        val data = "Hello Native Memory".toByteArray()
-//        memoryManager.writeToMemory(memoryPtr, 0, data)
-//
-//
-//// 读取数据
-//        val readData = memoryManager.readFromMemory(memoryPtr, 0, data.size)
-//
-//
-//// 使用数据...
-//
-//// 最后一定要释放内存，避免内存泄漏
-//        memoryManager.freeMemory(memoryPtr)
-
-
-//        var memoryManager = NativeMemoryManager()
-//
-//        // 分配500MB内存
-//        val size = 500L * 1024L * 1024L
-//        val success: Boolean = memoryManager.allocateNativeMemory(size)
-//
-//        if (success) {
-//            Log.d("MemoryTest", "Allocated 500MB successfully")
-//
-//
-//            // 测试读写
-//            memoryManager.setValue(0, 42)
-//            val value: Int = memoryManager.getValue(0)
-//            Log.d("MemoryTest", "Value at index 0: " + value)
-//        } else {
-//            Log.e("MemoryTest", "Failed to allocate memory")
-//        }
-
         memoryHelper = NativeMemoryHelper()
-
         binding?.allocateBtn?.setOnClickListener({ v -> allocateMemory() })
         binding?.writeBtn?.setOnClickListener({ v -> writeToMemory() })
         binding?.readBtn?.setOnClickListener({ v -> readFromMemory() })
         binding?.freeBtn?.setOnClickListener({ v -> freeMemory() })
-
         updateStatus("请点击'分配内存'按钮开始")
     }
 
@@ -230,5 +172,16 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
 
     private fun updateStatus(message: String?) {
         binding?.statusText?.setText(message)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // 停止监控并清理资源，避免内存泄漏
+        if (memoryMonitor != null) {
+            memoryMonitor!!.stopMonitoring()
+            memoryMonitor!!.setMemoryListener(null) // 移除回调
+        }
+        // 确保在Activity销毁时释放内存
+        memoryHelper.release()
     }
 }

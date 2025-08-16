@@ -6,30 +6,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="20dp"
+    android:paddingTop="60dp"
+    android:paddingHorizontal="50dp"
     tools:context=".MainActivity">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/testOOM"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="#33ff0000"
-            android:padding="10dp"
-            android:text="Test OOM"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
             android:id="@+id/startMonitor"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
             android:background="#33ff0000"
             android:padding="10dp"
             android:text="startMonitor"
@@ -37,8 +26,45 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-    </LinearLayout>
+        <TextView
+            android:id="@+id/testOOM"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginStart="10dp"
+            android:background="#33ff0000"
+            android:padding="10dp"
+            android:text="Test OOM"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/javaHeap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="#3300ff00"
+        android:padding="10dp"
+        android:text="Test memory" />
+
+    <TextView
+        android:id="@+id/nativeHeap"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="#3300ff00"
+        android:padding="10dp"
+        android:text="Test memory" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginTop="20dp"
+        android:background="#000000"
+        android:padding="10dp" />
 
     <TextView
         android:id="@+id/jni"
@@ -47,19 +73,7 @@
         android:layout_marginTop="10dp"
         android:background="#33ff0000"
         android:padding="10dp"
-        android:text="jni"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/statusText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="#33ff0000"
-        android:padding="10dp"
-        android:text="statusText"
+        android:text="点击jni初始化"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -77,11 +91,10 @@
             android:layout_marginTop="10dp"
             android:background="#33ff0000"
             android:padding="10dp"
-            android:text="allocateBtn"
+            android:text="内存分配"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
 
         <TextView
             android:id="@+id/freeBtn"
@@ -91,7 +104,7 @@
             android:layout_marginTop="10dp"
             android:background="#33ff0000"
             android:padding="10dp"
-            android:text="freeBtn"
+            android:text="内存释放"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -105,27 +118,27 @@
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/readBtn"
+            android:id="@+id/writeBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="#33ff0000"
             android:padding="10dp"
-            android:text="readBtn"
+            android:text="写入数据"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
 
         <TextView
-            android:id="@+id/writeBtn"
+            android:id="@+id/readBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_marginTop="10dp"
             android:background="#33ff0000"
             android:padding="10dp"
-            android:text="writeBtn"
+            android:text="读出数据"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -134,23 +147,16 @@
 
 
     <TextView
-        android:id="@+id/javaHeap"
+        android:id="@+id/statusText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:background="#33ff0000"
+        android:layout_marginTop="10dp"
+        android:background="#3300ff00"
         android:padding="10dp"
-        android:text="Test memory" />
-
-
-    <TextView
-        android:id="@+id/nativeHeap"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:background="#33ff0000"
-        android:padding="10dp"
-        android:text="Test memory" />
+        android:text="statusText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </LinearLayout>
