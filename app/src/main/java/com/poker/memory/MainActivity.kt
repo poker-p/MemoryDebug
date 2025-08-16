@@ -78,7 +78,6 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
 
 
     fun native() {
-        memoryHelper = NativeMemoryHelper()
         binding?.allocateBtn?.setOnClickListener({ v -> allocateMemory() })
         binding?.writeBtn?.setOnClickListener({ v -> writeToMemory() })
         binding?.readBtn?.setOnClickListener({ v -> readFromMemory() })
@@ -86,7 +85,7 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
         updateStatus("请点击'分配内存'按钮开始")
     }
 
-    lateinit var memoryHelper: NativeMemoryHelper
+    val memoryHelper: NativeMemoryHelper = NativeMemoryHelper()
     private fun allocateMemory() {
         if (memoryHelper.isAllocated()) {
             updateStatus("内存已分配")
@@ -138,9 +137,7 @@ class MainActivity : AppCompatActivity(), HeapMemoryMonitor.MemoryListener {
     }
 
 
-
     private fun readFromMemory() {
-        memoryHelper = NativeMemoryHelper()
         if (!memoryHelper.isAllocated()) {
             Toast.makeText(this, "请先分配内存", Toast.LENGTH_SHORT).show()
             return
